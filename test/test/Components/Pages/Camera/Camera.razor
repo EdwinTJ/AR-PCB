@@ -1,0 +1,23 @@
+﻿@page "/camera"
+@inject IJSRuntime JS
+@rendermode InteractiveServer
+
+<h3>Camera Test</h3>
+
+<button class="btn btn-primary mb-3" @onclick="StartCamera">Start Camera</button>
+
+<div style="position: relative; width 600px;">
+    <video id="videoElement" autoplay playsinline style="width:100%; display:block;"></video>
+    
+    <canvas id="overlayCanvas" style="position:absolute; top:0; left:0; width:100%; height:100%;">
+    </canvas>
+
+</div>
+
+@code{
+    private async Task StartCamera()
+    {
+        Console.WriteLine("Btn Clicked");
+        await JS.InvokeVoidAsync("cameraInterop.startCamera");
+    }
+}
